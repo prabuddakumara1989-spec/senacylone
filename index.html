@@ -7,588 +7,62 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="carousel-styles.css">
     <style>
-        :root {
-            /* Deep Space Gold theme */
-            --bg-primary: #0d1321; /* deep midnight blue background */
-            --bg-secondary: #0f1724; /* slightly different midnight tone for cards */
-            --bg-card: #111827; /* card backgrounds */
-            --accent-color: #ffb703; /* premium gold (bright) for accents and glows */
-            --text-main: #d4af37; /* premium gold (warm) for primary text */
-            --text-muted: #e6c68a; /* muted gold for secondary text */
-            --border-color: #4b3a08; /* darker gold/brown for subtle borders */
-            --neon-gold: #ffb703; /* neon glow color replaced with gold */
-            --neon-green: #00ff41; /* neon green for competency buttons */
-        }
-
-        body {
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
-
-        header {
-            text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
-            border-radius: 16px;
-            margin-bottom: 35px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
-            border: 1px solid var(--border-color);
-        }
-
-        .profile-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
-            border: 4px solid var(--neon-gold);
-            object-fit: cover;
-            margin-bottom: 20px;
-            box-shadow: 
-                0 0 15px rgba(255, 183, 3, 0.35),
-                0 0 30px rgba(255, 183, 3, 0.25),
-                0 0 45px rgba(255, 183, 3, 0.15),
-                inset 0 0 15px rgba(255, 183, 3, 0.07);
-        }
-
-        header h1 {
-            margin: 10px 0 5px 0;
-            font-size: 2.4em;
-            color: var(--text-main);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        /* Subtitle Container - Responsive with text wrapping */
-        .subtitle-container {
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            margin-bottom: 8px;
-            min-height: 45px;
-            width: 100%;
-            max-width: 100%;
-        }
-
-        /* Typing Animation Keyframes - Progressive character reveal */
-        @keyframes typing {
-            0% {
-                width: 0;
-            }
-            100% {
-                width: 100%;
-            }
-        }
-
-        @keyframes blink {
-            0%, 49% {
-                border-right-color: var(--accent-color);
-            }
-            50%, 100% {
-                border-right-color: transparent;
-            }
-        }
-
-        header .subtitle {
-            color: var(--accent-color);
-            font-size: 1.25em;
-            font-weight: 600;
-            letter-spacing: 0.3px;
-            text-shadow: 
-                0 0 10px rgba(255, 183, 3, 0.35),
-                0 0 20px rgba(255, 183, 3, 0.25),
-                0 0 30px rgba(255, 183, 3, 0.15);
-            border-right: 3px solid var(--accent-color);
-            overflow: hidden;
-            display: block;
-            text-align: center;
-            width: 0;
-            white-space: normal;
-            word-wrap: break-word;
-            animation: 
-                typing 3.5s steps(49, end) forwards,
-                blink 0.7s infinite;
-            /* 49 characters in "Operations, Security & Technical Systems Specialist" */
-            line-height: 1.4;
-        }
-
-        header .subtitle.animated {
-            animation: 
-                typing 3.5s steps(49, end) forwards,
-                blink 0.7s infinite;
-        }
-
-        header .tagline {
-            color: var(--text-muted);
-            font-size: 1.05em;
-            margin: 4px 0;
-        }
-
-        section {
-            background-color: var(--bg-secondary);
-            padding: 40px;
-            margin-bottom: 35px;
-            border-radius: 14px;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
-            border-left: 5px solid var(--accent-color);
-            border-top: 1px solid var(--border-color);
-            border-right: 1px solid var(--border-color);
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        h2 {
-            color: var(--text-main);
-            margin-top: 0;
-            margin-bottom: 25px;
-            font-size: 1.6em;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        blockquote {
-            background-color: var(--bg-card);
-            border-left: 4px solid var(--accent-color);
-            margin: 0;
-            padding: 20px;
-            border-radius: 0 10px 10px 0;
-            font-style: italic;
-            color: var(--text-muted);
-            font-size: 1.05em;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            background-color: var(--bg-card);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        th, td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        th {
-            background-color: #2b2f36;
-            color: var(--accent-color);
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.9em;
-            letter-spacing: 0.5px;
-        }
-
-        td strong {
-            color: var(--text-main);
-        }
-
-        ul {
-            padding-left: 22px;
-            margin: 0;
-        }
-
-        li {
-            margin-bottom: 12px;
-            color: var(--text-muted);
-        }
-
-        .sub-list {
-            list-style-type: square;
-            margin-top: 8px;
-            padding-left: 25px;
-        }
-
-        .sub-list li {
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            font-size: 0.95em;
-        }
-
-        /* Responsive Social and Contact Button Grid */
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1em;
-            color: var(--text-main);
-            background: linear-gradient(135deg, rgba(255, 183, 3, 0.1) 0%, rgba(13, 19, 33, 0.05) 100%);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(75, 58, 8, 0.6);
-            transition: all 0.3s ease;
-        }
-
-        .btn i {
-            font-size: 1.2em;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 183, 3, 0.25);
-            background: linear-gradient(135deg, rgba(255, 183, 3, 0.15) 0%, rgba(13, 19, 33, 0.08) 100%);
-            border-color: var(--accent-color);
-        }
-
-        .btn-whatsapp { 
-            border-color: rgba(183, 217, 160, 0.6); 
-            color: var(--accent-color); 
-        }
-        .btn-whatsapp:hover { 
-            background: linear-gradient(135deg, rgba(183, 217, 160, 0.2) 0%, rgba(13, 19, 33, 0.1) 100%);
-            color: var(--accent-color);
-            border-color: #b7d9a0;
-        }
-
-        .btn-linkedin { 
-            border-color: rgba(255, 183, 3, 0.6); 
-            color: var(--accent-color); 
-        }
-        .btn-linkedin:hover { 
-            background: linear-gradient(135deg, rgba(255, 183, 3, 0.2) 0%, rgba(13, 19, 33, 0.1) 100%);
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        .btn-fb { 
-            border-color: rgba(255, 183, 3, 0.6); 
-            color: var(--accent-color); 
-        }
-        .btn-fb:hover { 
-            background: linear-gradient(135deg, rgba(255, 183, 3, 0.2) 0%, rgba(13, 19, 33, 0.1) 100%);
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        .btn-youtube { 
-            border-color: rgba(255, 183, 3, 0.6); 
-            color: var(--accent-color); 
-        }
-        .btn-youtube:hover { 
-            background: linear-gradient(135deg, rgba(255, 183, 3, 0.2) 0%, rgba(13, 19, 33, 0.1) 100%);
-            color: var(--accent-color);
-            border-color: var(--accent-color);
-        }
-
-        .btn-tiktok { 
-            border-color: rgba(212, 175, 55, 0.6); 
-            color: var(--text-main); 
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(13, 19, 33, 0.02) 100%);
-        }
-        .btn-tiktok:hover { 
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(13, 19, 33, 0.08) 100%);
-            color: var(--text-main);
-            border-color: var(--text-main);
-        }
-
-        .btn-email { 
-            border-color: rgba(224, 153, 136, 0.6); 
-            color: var(--accent-color); 
-        }
-        .btn-email:hover { 
-            background: linear-gradient(135deg, rgba(224, 153, 136, 0.15) 0%, rgba(13, 19, 33, 0.1) 100%);
-            color: var(--accent-color);
-            border-color: #e09988;
-        }
-
-        /* ============================================
-           NEON GREEN COMPETENCY BUTTONS STYLES
-           ============================================ */
-
-        /* Pulsing glow animation */
-        @keyframes neon-pulse {
-            0%, 100% {
-                box-shadow: 
-                    0 0 10px rgba(0, 255, 65, 0.4),
-                    0 0 20px rgba(0, 255, 65, 0.2),
-                    inset 0 0 10px rgba(0, 255, 65, 0.1);
-                border-color: var(--neon-green);
-            }
-            50% {
-                box-shadow: 
-                    0 0 20px rgba(0, 255, 65, 0.6),
-                    0 0 40px rgba(0, 255, 65, 0.4),
-                    inset 0 0 15px rgba(0, 255, 65, 0.2);
-                border-color: var(--neon-green);
-            }
-        }
-
-        /* Intense hover glow animation */
-        @keyframes neon-hover-glow {
-            0%, 100% {
-                box-shadow: 
-                    0 0 15px rgba(0, 255, 65, 0.6),
-                    0 0 30px rgba(0, 255, 65, 0.5),
-                    0 0 45px rgba(0, 255, 65, 0.3),
-                    inset 0 0 20px rgba(0, 255, 65, 0.25);
-            }
-            50% {
-                box-shadow: 
-                    0 0 25px rgba(0, 255, 65, 0.8),
-                    0 0 50px rgba(0, 255, 65, 0.6),
-                    0 0 70px rgba(0, 255, 65, 0.4),
-                    inset 0 0 25px rgba(0, 255, 65, 0.3);
-            }
-        }
-
-        /* Competency buttons grid */
-        .competency-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 18px;
-            margin-top: 20px;
-        }
-
-        /* Competency button styling */
-        .competency-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px 20px;
-            background-color: var(--bg-card);
-            border: 2px solid var(--neon-green);
-            border-radius: 10px;
-            color: var(--neon-green);
-            font-weight: 700;
-            font-size: 0.95em;
-            text-decoration: none;
-            cursor: pointer;
-            letter-spacing: 0.4px;
-            transition: all 0.4s ease;
-            animation: neon-pulse 2.5s ease-in-out infinite;
-            text-align: center;
-            min-height: 60px;
-            box-sizing: border-box;
-        }
-
-        /* Competency button hover state */
-        .competency-btn:hover {
-            animation: neon-hover-glow 1.2s ease-in-out infinite;
-            transform: translateY(-4px);
-            background-color: rgba(0, 255, 65, 0.08);
-            color: var(--neon-green);
-            font-weight: 700;
-            letter-spacing: 0.6px;
-        }
-
-        /* Competency button active/click state */
-        .competency-btn:active {
-            transform: translateY(-2px);
-            animation: neon-hover-glow 0.6s ease-in-out infinite;
-        }
-
-        /* Document and Certificate Photo Gallery Grid */
-        .cert-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 20px;
-        }
-
-        .cert-card {
-            background-color: var(--bg-card);
-            padding: 18px;
-            border-radius: 10px;
-            border: 1px solid var(--border-color);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            transition: transform 0.3s ease;
-        }
-
-        .cert-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-color);
-        }
-
-        .cert-img {
-            width: 100%;
-            height: auto;
-            max-height: 360px;
-            object-fit: contain;
-            border-radius: 6px;
-            background-color: #0f1115;
-            margin-bottom: 15px;
-            cursor: pointer;
-            border: 1px solid var(--border-color);
-            transition: opacity 0.2s;
-        }
-
-        .cert-img:hover {
-            opacity: 0.95;
-        }
-
-        .cert-title {
-            font-size: 1em;
-            color: var(--text-main);
-            font-weight: 600;
-            margin: 5px 0 2px 0;
-        }
-
-        .cert-issuer {
-            font-size: 0.85em;
-            color: var(--accent-color);
-            font-weight: 500;
-        }
-
-        footer {
-            text-align: center;
-            padding: 50px 0;
-            color: var(--text-muted);
-            font-size: 0.95em;
-            border-top: 1px solid var(--border-color);
-            margin-top: 20px;
-        }
-
-        /* Desktop - Single line or natural wrap */
-        @media (min-width: 769px) {
-            header .subtitle {
-                max-width: 800px;
-                margin: 0 auto;
-            }
-
-            .competency-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* Tablet - Allow natural wrapping */
-        @media (max-width: 768px) {
-            header {
-                padding: 40px 15px;
-            }
-
-            header h1 {
-                font-size: 2em;
-            }
-
-            .subtitle-container {
-                min-height: auto;
-                margin-bottom: 12px;
-            }
-
-            header .subtitle {
-                font-size: 1.1em;
-                max-width: 90%;
-                margin: 0 auto;
-            }
-
-            section {
-                padding: 30px 20px;
-            }
-
-            h2 {
-                font-size: 1.4em;
-            }
-
-            .competency-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 14px;
-            }
-
-            .competency-btn {
-                font-size: 0.9em;
-                padding: 16px 15px;
-                min-height: 55px;
-            }
-        }
-
-        /* Mobile - Multiple lines with natural wrapping */
-        @media (max-width: 480px) {
-            .container {
-                padding: 20px 15px;
-            }
-
-            header {
-                padding: 35px 10px;
-                border-radius: 12px;
-                margin-bottom: 25px;
-            }
-
-            header h1 {
-                font-size: 1.6em;
-                margin: 8px 0 3px 0;
-            }
-
-            .subtitle-container {
-                min-height: auto;
-                margin-bottom: 10px;
-                padding: 0 5px;
-            }
-
-            header .subtitle {
-                font-size: 0.95em;
-                border-right-width: 2px;
-                max-width: 100%;
-                padding: 0 5px;
-                text-align: center;
-            }
-
-            .profile-img {
-                width: 120px;
-                height: 120px;
-                margin-bottom: 15px;
-            }
-
-            section {
-                padding: 25px 15px;
-                border-radius: 10px;
-                margin-bottom: 25px;
-            }
-
-            h2 {
-                font-size: 1.2em;
-                margin-bottom: 18px;
-                padding-bottom: 10px;
-            }
-
-            .btn-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .cert-gallery {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .competency-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-
-            .competency-btn {
-                font-size: 0.9em;
-                padding: 15px 12px;
-                min-height: 52px;
-            }
-        }
-    </style>
+:root{--bg:#050d1f;--bg2:#0a1730;--card:#0d1f3f;--card2:#10264c;--gold:#d4af37;--gold2:#f1d27a;--text:#f5f1e3;--text-muted:#b9c2d8;--border-color:rgba(212,175,55,.35);--accent-color:var(--gold2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:radial-gradient(1000px 500px at 50% -100px,#16305e 0%,var(--bg) 60%);color:var(--text);line-height:1.65;padding:16px 12px 0}
+.container{max-width:980px;margin:0 auto}
+header{text-align:center;padding:34px 18px 26px;background:linear-gradient(160deg,var(--card2),var(--bg2));border:1px solid var(--border-color);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.profile-img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(212,175,55,.15),0 12px 28px rgba(0,0,0,.5);margin-bottom:16px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.7rem,6vw,2.6rem);letter-spacing:.5px;color:#fff}
+.subtitle-container{margin:10px 0 6px}
+.subtitle{font-size:clamp(1rem,3.5vw,1.25rem);font-weight:700;color:var(--gold2)}
+.subtitle.animated{animation:fadeUp 1.2s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tagline{color:var(--text-muted)}
+.tabs{position:sticky;top:8px;z-index:50;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:14px 0 4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--text);background:rgba(13,31,63,.92);border:1px solid var(--border-color);padding:9px 16px;border-radius:999px;font-size:.92rem;font-weight:600;backdrop-filter:blur(6px)}
+.tabs a:hover,.tabs a:focus{background:var(--gold);color:#0a1730}
+section{background:linear-gradient(165deg,var(--card),var(--bg2));border:1px solid var(--border-color);border-left:4px solid var(--gold);border-radius:18px;padding:26px 22px;margin:18px 0;box-shadow:0 12px 30px rgba(0,0,0,.35);scroll-margin-top:76px}
+h2{font-family:Georgia,serif;font-size:clamp(1.25rem,4.5vw,1.6rem);color:var(--gold2);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border-color)}
+p{margin-bottom:12px;color:var(--text)}
+blockquote{background:rgba(212,175,55,.08);border-left:4px solid var(--gold);border-radius:10px;padding:16px 18px;font-style:italic;color:var(--text)}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:12px;font-size:.98rem}
+th{background:rgba(212,175,55,.16);color:var(--gold2);text-align:left;padding:12px}
+td{padding:12px;border-top:1px solid rgba(212,175,55,.18);vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.competency-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.competency-btn{appearance:none;border:1px solid var(--border-color);background:linear-gradient(150deg,var(--card2),var(--bg2));color:var(--text);border-radius:14px;padding:16px 12px;font:inherit;font-weight:700;cursor:pointer;text-align:center;display:block;transition:transform .15s,border-color .15s}
+.competency-btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.btn{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:700;padding:14px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn-youtube{background:#c00}.btn-tiktok{background:#111;border-color:var(--gold)}.btn-fb{background:#1877f2}
+.btn-whatsapp{background:#1faa55}.btn-linkedin{background:#0a66c2}.btn-email{background:linear-gradient(135deg,#b8912a,var(--gold));color:#0a1730}
+.carousel-wrapper{position:relative;max-width:760px;margin:16px auto 0}
+.carousel-container{overflow:hidden;border-radius:16px;border:1px solid var(--border-color)}
+.carousel-track{display:flex;transition:transform .5s ease}
+.carousel-slide{flex:0 0 100%}
+.carousel-img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--border-color);background:rgba(5,13,31,.75);color:var(--gold2);cursor:pointer;font-size:1rem;z-index:2}
+.carousel-btn-prev{left:10px}.carousel-btn-next{right:10px}
+.carousel-indicators{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.indicator{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer}
+.indicator.active{background:var(--gold)}
+.sub-list{margin:8px 0 14px 20px;color:var(--text-muted)}
+.sub-list li{margin-bottom:6px}
+strong{color:var(--gold2)}
+.cert-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:8px}
+.cert-card{background:rgba(255,255,255,.04);border:1px solid var(--border-color);border-radius:16px;overflow:hidden;text-align:center;padding-bottom:14px;transition:transform .15s}
+.cert-card:hover{transform:translateY(-3px)}
+.cert-img{width:100%;height:170px;object-fit:cover;display:block;cursor:pointer;border-bottom:2px solid var(--gold)}
+.cert-title{font-weight:700;color:#fff;padding:12px 12px 4px;font-size:.98rem}
+.cert-issuer{color:var(--text-muted);font-size:.9rem;padding:0 12px}
+footer{text-align:center;color:var(--text-muted);padding:26px 12px 34px;font-size:.92rem}
+@media(max-width:640px){body{padding:10px 8px 0}section{padding:20px 14px;border-radius:14px}header{padding:26px 12px 20px}.profile-img{width:120px;height:120px}table{font-size:.9rem}th,td{padding:9px}.cert-gallery{grid-template-columns:1fr 1fr;gap:10px}.cert-img{height:120px}.competency-grid,.btn-grid{grid-template-columns:1fr}}
+@media(max-width:400px){.cert-gallery{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -604,9 +78,19 @@
             <p class="tagline">Sri Lanka Air Force Veteran | 12 Years of Dedicated Service</p>
             <p class="tagline" style="font-size: 0.95em; color: var(--accent-color); margin-top: 8px;">Abu Dhabi, UAE | Resident Visa Holder</p>
         </header>
+        <nav class="tabs" aria-label="Portfolio sections">
+            <a href="#summary">Summary</a>
+            <a href="#competencies">Competencies</a>
+            <a href="#brand">Senacylone</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#experience">Experience</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
 
         <!-- PROFESSIONAL SUMMARY -->
-        <section>
+        <section id="summary">
             <h2>💼 Professional Summary</h2>
             <blockquote>
                 A highly disciplined, technical, and security operations professional with 12 successful years of service in the Regular Force of the Sri Lanka Air Force (SLAF). Expertly skilled [...]
@@ -614,7 +98,7 @@
         </section>
 
         <!-- CORE COMPETENCIES -->
-        <section>
+        <section id="competencies">
             <h2>🛠️ Core Competencies</h2>
             <table>
                 <thead>
@@ -664,7 +148,7 @@
         </section>
 
         <!-- BRAND & SOCIAL PORTFOLIO -->
-        <section style="border-left-color: #ff0050;">
+        <section style="border-left-color: #ff0050;" id="brand">
             <h2>🚀 Official Brand & Media Portfolio (Senacylone)</h2>
             <p>Explore the official media networks managed under my creative and technical electronics brand name, <strong>Senacylone</strong>:</p>
             <div class="btn-grid">
@@ -675,7 +159,7 @@
         </section>
 
         <!-- PROFESSIONAL PORTFOLIO GALLERY CAROUSEL -->
-        <section>
+        <section id="gallery">
             <h2>🖼️ Professional Portfolio Gallery</h2>
             <p>Browse through my technical work and professional environments:</p>
             
@@ -726,7 +210,7 @@
         </section>
 
         <!-- WORK EXPERIENCE -->
-        <section>
+        <section id="experience">
             <h2>💼 Professional Experience</h2>
             <ul>
                 <li>
@@ -749,7 +233,7 @@
         </section>
 
         <!-- VERIFIED EXHIBITS & VERIFICATIONS GALLERY -->
-        <section>
+        <section id="credentials">
             <h2>🎓 Verified Credentials & Technical Exhibits</h2>
             <p>Click on any of the original certificate documents below to open and view the high-resolution legal validation file:</p>
             
@@ -799,7 +283,7 @@
         </section>
 
         <!-- CONTACT INFORMATION -->
-        <section>
+        <section id="contact">
             <h2>🌐 Professional Inquiries & Contacts</h2>
             <p>Please utilize the secure communication vectors below for instantaneous project collaboration or recruitment opportunities:</p>
             <div class="btn-grid">
