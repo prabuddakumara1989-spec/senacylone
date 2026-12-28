@@ -98,6 +98,18 @@ section::before,header::before{content:"";position:absolute;inset:0;background:l
 .icon-chip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.07);border:1px solid rgba(212,175,55,.45);color:var(--gold2);border-radius:999px;padding:7px 13px;font-size:.86rem;font-weight:600;backdrop-filter:blur(6px);transition:transform .18s,box-shadow .18s}
 .icon-chip:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(212,175,55,.22)}
 @media(max-width:640px){.hero-banner{height:150px}.icon-chip{font-size:.78rem;padding:6px 10px}}
+
+/* Neon glass polish */
+body{background:radial-gradient(900px 420px at 15% -80px,rgba(0,229,255,.16),transparent 60%),radial-gradient(900px 460px at 88% 0,rgba(212,175,55,.18),transparent 60%),radial-gradient(1000px 500px at 50% -100px,#16305e 0%,var(--bg) 62%)}
+section,header{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(13,31,63,.58));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(0,229,255,.28);box-shadow:0 18px 42px rgba(0,0,0,.45),0 0 24px rgba(0,229,255,.10),inset 0 1px 0 rgba(255,255,255,.16)}
+section::after,header::after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,var(--gold2),transparent);filter:drop-shadow(0 0 8px rgba(0,229,255,.85));animation:neonBeam 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes neonBeam{0%,100%{opacity:.35;transform:translateX(-6%)}50%{opacity:1;transform:translateX(6%)}}
+.feature-img,.hero-banner,.photo-card img,.carousel-img{animation:photoFloat 9s ease-in-out infinite}
+@keyframes photoFloat{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.photo-card,.competency-btn,.cert-card{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(13,31,63,.52));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.photo-card:hover,.competency-btn:hover{box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 22px rgba(0,229,255,.28),0 0 34px rgba(212,175,55,.18)}
+.tabs a{box-shadow:0 0 14px rgba(0,229,255,.12)}
+@media(prefers-reduced-motion:reduce){.feature-img,.hero-banner,.photo-card img,.carousel-img{animation:none}section::after,header::after{animation:none}}
 footer{text-align:center;color:var(--text-muted);padding:26px 12px 34px;font-size:.92rem}
 @media(max-width:640px){body{padding:10px 8px 0}section{padding:20px 14px;border-radius:14px}header{padding:26px 12px 20px}.profile-img{width:120px;height:120px}table{font-size:.9rem}th,td{padding:9px}.cert-gallery{grid-template-columns:1fr 1fr;gap:10px}.cert-img{height:120px}.competency-grid,.btn-grid{grid-template-columns:1fr}}
 @media(max-width:400px){.cert-gallery{grid-template-columns:1fr}}
